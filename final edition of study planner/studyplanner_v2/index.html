@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyPlanner | Home</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="index.html"><span class="brand-mark">✦</span>Study<span>Planner</span></a>
+    <p class="nav-label">WORKSPACE</p>
+    <nav>
+      <a class="nav-link active" href="index.html">⌂ <span>Dashboard</span></a>
+      <a class="nav-link" href="planner.html">▦ <span>Study planner</span></a>
+      <a class="nav-link" href="tasks.html">✓ <span>Tasks</span></a>
+      <a class="nav-link" href="notes.html">▤ <span>AI notes & uploads</span></a>
+      <a class="nav-link" href="subjects.html">▱ <span>Subjects</span></a>
+      <a class="nav-link" href="timer.html">◴ <span>Focus timer</span></a>
+      <a class="nav-link" href="analytics.html">▥ <span>Progress</span></a><a class="nav-link" href="revision.html">↻ <span>Revision</span></a><a class="nav-link" href="coding.html">⌘ <span>Coding lab</span></a><a class="nav-link" href="coach.html">✧ <span>Study coach</span></a>
+          <a class="nav-link" href="complaints.html">✉ <span>Complaints & feedback</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="quote-mark">✧</div><p>One focused hour<br>at a time.</p>
+      <button id="resetAll" class="reset-button">↻ Reset all data</button>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><p class="kicker">YOUR PERSONAL STUDY SPACE</p><h1>Dashboard</h1></div><div class="top-tools"><span id="todayDate" class="date-label"></span><button id="themeToggle" class="icon-btn" title="Toggle theme">☼</button><div class="avatar">S</div></div></header>
+    <section class="hero panel">
+      <div><p class="kicker">A NEW DAY, A NEW CHANCE</p><h2>Make progress.<br><span>Not excuses.</span></h2><p class="muted">Plan your work, focus deeply, and keep showing up.</p><div class="hero-actions"><a class="button" href="planner.html">Plan my day ↗</a><a class="button secondary" href="demo.html">Open showcase demo</a></div></div>
+      <div class="hero-art"><div class="planet"></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><span class="star s1">✦</span><span class="star s2">✧</span><span class="star s3">✦</span><div class="hero-note">“Small steps lead to<br>big results.”</div></div>
+    </section>
+    <section class="panel card study-gallery" aria-labelledby="study-gallery-title">
+      <div class="section-head"><div><p class="kicker">A LITTLE INSPIRATION</p><h2 id="study-gallery-title">Make room to learn</h2><p class="muted">Five small reminders for your next focused session.</p></div></div>
+      <div class="study-gallery-grid">
+        <figure><img src="images/study-focus.svg" alt="Books and a glowing lamp on a study desk" width="640" height="420" loading="lazy" decoding="async"><figcaption>Find your focus</figcaption></figure>
+        <figure><img src="images/study-plan.svg" alt="A weekly study plan with checked tasks" width="640" height="420" loading="lazy" decoding="async"><figcaption>Plan one step ahead</figcaption></figure>
+        <figure><img src="images/study-break.svg" alt="A cup of tea beside a book for a mindful break" width="640" height="420" loading="lazy" decoding="async"><figcaption>Take a mindful break</figcaption></figure>
+        <figure><img src="images/study-growth.svg" alt="A small plant growing beside open books" width="640" height="420" loading="lazy" decoding="async"><figcaption>Progress takes time</figcaption></figure>
+        <figure><img src="images/study-goals.svg" alt="A target with an arrow representing study goals" width="640" height="420" loading="lazy" decoding="async"><figcaption>Keep your goal in sight</figcaption></figure>
+      </div>
+    </section>
+    <section class="stats-grid">
+      <article class="panel stat"><div class="stat-icon mint">✓</div><div><span>Tasks completed</span><strong id="completedCount">0</strong><small>Keep it going</small></div></article>
+      <article class="panel stat"><div class="stat-icon blue">◴</div><div><span>Focus sessions</span><strong id="sessionCount">0</strong><small>Pomodoro rounds</small></div></article>
+      <article class="panel stat"><div class="stat-icon purple">◎</div><div><span>Task completion</span><strong id="completionRate">0%</strong><small>Of your task list</small></div></article>
+      <article class="panel stat"><div class="stat-icon orange">▱</div><div><span>Subjects</span><strong id="subjectCount">0</strong><small>Learning in progress</small></div></article><article class="panel stat"><div class="stat-icon blue">◷</div><div><span>Focus time (min)</span><strong id="focusMinutes">0</strong><small>Completed focus sessions</small></div></article><article class="panel stat"><div class="stat-icon mint">🔥</div><div><span>Study streak</span><strong id="Streak">0</strong><small>Days logged</small></div></article>
+    </section>
+    <section class="dashboard-grid">
+      <article class="panel card"><div class="section-head"><div><p class="kicker">UP NEXT</p><h3>Today's tasks</h3></div><a class="text-link" href="tasks.html">View all ↗</a></div><form id="quickTaskForm" class="quick-add-form" aria-label="Quick add task"><input id="quickTaskTitle" type="text" maxlength="100" placeholder="Add a task…" aria-label="New task title" required><button class="button" type="submit">＋ Add</button></form><p id="quickTaskStatus" class="visually-hidden" aria-live="polite"></p><div id="homeTasks" class="item-list"></div><p id="homeEmpty" class="empty hidden">Nothing planned yet. Add your first task.</p></article>
+      <article class="panel card"><div class="section-head"><div><p class="kicker">YOUR LEARNING</p><h3>Subject progress</h3></div><a class="text-link" href="subjects.html">Manage ↗</a></div><div id="homeSubjects" class="subject-mini-list"></div><p id="homeSubjectsEmpty" class="empty hidden">Add subjects to track your progress.</p></article>
+      <article class="panel card full"><div class="section-head"><div><p class="kicker">STAY CONSISTENT</p><h3>Quick launch</h3></div></div><div class="launch-grid"><a href="planner.html" class="launch"><span>▦</span><strong>Build a timetable</strong><small>Arrange your study blocks</small></a><a href="timer.html" class="launch"><span>◴</span><strong>Start focus timer</strong><small>Choose your own duration</small></a><a href="notes.html" class="launch"><span>✧</span><strong>Make AI notes</strong><small>Upload learning material</small></a><a href="analytics.html" class="launch"><span>▥</span><strong>Review progress</strong><small>See what you have done</small></a><a href="coding.html" class="launch"><span>⌘</span><strong>Coding lab</strong><small>Practise C and Python logic</small></a><a href="revision.html" class="launch"><span>↻</span><strong>Revision center</strong><small>Spaced repetition for weak topics</small></a><a href="coach.html" class="launch"><span>✧</span><strong>Study coach</strong><small>Reflect and plan tomorrow</small></a></div></article>
+    </section>
+    <footer>StudyPlanner <span>✦</span> Your study space, your pace.</footer>
+  </main>
+</div>
+<script src="app.js"></script><script>initDashboard();</script>
+</body></html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff"><title>StudyPlanner | Showcase demo</title><link rel="stylesheet" href="style.css">
+</head>
+<body class="light">
+  <main class="showcase-page">
+    <a class="brand showcase-brand" href="index.html"><span class="brand-mark">✦</span>Study<span>Planner</span></a>
+    <section class="showcase-card panel">
+      <p class="kicker">A STUDY SPACE THAT KEEPS YOU MOVING</p>
+      <h1>Plan with purpose.<br><span>See your progress.</span></h1>
+      <p class="showcase-copy">Explore a working study planner with sample tasks, subject progress, a timetable, revision reminders, and focus history.</p>
+      <div class="showcase-actions"><button class="button" id="startDemo">Explore the sample planner ↗</button><button class="button secondary" id="openPersonal">Open my planner</button><button class="button secondary" id="resetDemo">Reset sample data</button></div>
+      <p class="showcase-note">The sample demo uses separate browser storage. Your personal planner data stays in its own space.</p>
+    </section>
+    <section class="showcase-features" aria-label="Planner features">
+      <article><span>✓</span><strong>Plan tasks</strong><small>Priorities, due dates, and time estimates</small></article>
+      <article><span>◴</span><strong>Focus well</strong><small>A flexible timer and focus history</small></article>
+      <article><span>▥</span><strong>Track learning</strong><small>Subjects, revision, and progress insights</small></article>
+    </section>
+  </main>
+  <script>
+    const params=new URLSearchParams(location.search);
+    if(params.has('exit')){sessionStorage.removeItem('studyplanner-demo');location.replace('index.html')}
+    const resetDemo=()=>{localStorage.removeItem('studyplanner-v2-demo');sessionStorage.removeItem('studyplanner-tour-active');sessionStorage.removeItem('studyplanner-tour-step');sessionStorage.setItem('studyplanner-demo','1');location.href='index.html'};
+    if(params.has('reset'))resetDemo();
+    document.getElementById('startDemo').onclick=()=>{sessionStorage.setItem('studyplanner-demo','1');location.href='index.html'};
+    document.getElementById('openPersonal').onclick=()=>{sessionStorage.removeItem('studyplanner-demo');location.href='index.html'};
+    document.getElementById('resetDemo').onclick=resetDemo;
+  </script>
+</body></html>
